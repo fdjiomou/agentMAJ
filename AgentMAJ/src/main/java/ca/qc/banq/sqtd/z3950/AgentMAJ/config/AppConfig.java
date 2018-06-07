@@ -27,18 +27,18 @@ public class AppConfig {
         try {
             httpConnectTimeout = Integer.parseInt(env.getProperty("AgentMAJ.httpConnectTimeout"));
         } catch (NumberFormatException e) {
-            logger.error("Invalid setting for AgentMAJ.httpConnectTimeout: " + env.getProperty("AgentMAJ.httpConnectTimeout"));
+            logger.error("Invalid setting for monitoring.httpConnectTimeout: " + env.getProperty("AgentMAJ.httpConnectTimeout"));
         }
 
         try {
             httpReadTimeout = Integer.parseInt(env.getProperty("AgentMAJ.httpReadTimeout"));
         } catch (NumberFormatException e) {
-            logger.error("Invalid setting for AgentMAJ.httpReadTimeout: " + env.getProperty("AgentMAJ.httpReadTimeout"));
+            logger.error("Invalid setting for monitoring.httpReadTimeout: " + env.getProperty("AgentMAJ.httpReadTimeout"));
         }
 
         sqtdServer = env.getProperty("AgentMAJ.sqtdServer");
 
-        logger.info("Starting AgentMAJ with the following configuration:");
+        logger.info("Starting monitoring with the following configuration:");
         logger.info(String.format("   httpConnectTimeout: %d", httpConnectTimeout));
         logger.info(String.format("   httpReadTimeout:    %d", httpReadTimeout));
         logger.info(String.format("   sqtdServer:         %s", sqtdServer));

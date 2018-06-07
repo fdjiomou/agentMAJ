@@ -1,9 +1,13 @@
 package ca.qc.banq.sqtd.z3950.model;
 
+import ca.qc.banq.sqtd.z3950.util.TimestampSerializer;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
+import java.sql.Timestamp;
 import java.util.Date;
 import java.util.List;
 
@@ -20,11 +24,11 @@ public class Recherche {
     @OneToMany(mappedBy="recherche")
     private List<Terme> termes;
 
-    private java.util.Date timestamp;
+    private Timestamp timestamp;
     private int status;
 
     @Column(name = "timestamp_modified")
-    private java.util.Date timestampModified;
+    private Timestamp timestampModified;
 
 
     /*
@@ -55,11 +59,13 @@ public class Recherche {
         this.termes = termes;
     }
 
-    public Date getTimestamp() {
+
+    @JsonSerialize(using = TimestampSerializer.class)
+    public Timestamp getTimestamp() {
         return timestamp;
     }
 
-    public void setTimestamp(Date timestamp) {
+    public void setTimestamp(Timestamp timestamp) {
         this.timestamp = timestamp;
     }
 
@@ -71,11 +77,12 @@ public class Recherche {
         this.status = status;
     }
 
-    public Date getTimestampModified() {
+    @JsonSerialize(using = TimestampSerializer.class)
+    public Timestamp getTimestampModified() {
         return timestampModified;
     }
 
-    public void setTimestampModified(Date timestampModified) {
+    public void setTimestampModified(Timestamp timestampModified) {
         this.timestampModified = timestampModified;
     }
 }

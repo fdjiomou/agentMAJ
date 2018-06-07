@@ -15,6 +15,12 @@ public class RechercheRepository {
     EntityManager em;
 
 
+    public List<Recherche> getAllRecherches() {
+        TypedQuery<Recherche> query =
+                em.createQuery("SELECT r FROM Recherche r order by r.rechercheID", Recherche.class);
+        return query.getResultList();
+    }
+
     public List<Recherche> getOldestNewRecherches() {
         TypedQuery<Recherche> query =
                 em.createQuery("SELECT r FROM Recherche r where status=0 order by r.rechercheID", Recherche.class);
