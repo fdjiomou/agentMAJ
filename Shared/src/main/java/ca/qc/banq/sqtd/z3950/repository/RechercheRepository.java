@@ -15,11 +15,25 @@ public class RechercheRepository {
     EntityManager em;
 
 
-    public List<Recherche> getAllRecherches() {
+    public List<Recherche> getRecherches(Integer offset, Integer maxResult) {
         TypedQuery<Recherche> query =
                 em.createQuery("SELECT r FROM Recherche r order by r.rechercheID", Recherche.class);
+        if (offset != null) {
+            query.setFirstResult(offset);
+        }
+        if (maxResult != null) {
+            query.setMaxResults(maxResult);
+        }
         return query.getResultList();
     }
+
+
+    public int getRecherchesCount() {
+        TypedQuery<Number> query =
+                em.createQuery("SELECT Count(r) FROM Recherche r order by r.rechercheID", Number.class);
+        return ((Number)query.getSingleResult()).intValue();
+    }
+
 
     public List<Recherche> getOldestNewRecherches() {
         TypedQuery<Recherche> query =
