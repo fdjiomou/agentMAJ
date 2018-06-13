@@ -17,7 +17,7 @@ public class RechercheRepository {
 
     public List<Recherche> getRecherches(Integer offset, Integer maxResult) {
         TypedQuery<Recherche> query =
-                em.createQuery("SELECT r FROM Recherche r order by r.rechercheID", Recherche.class);
+                em.createQuery("SELECT r FROM Recherche r order by r.rechercheID DESC", Recherche.class);
         if (offset != null) {
             query.setFirstResult(offset);
         }
@@ -35,10 +35,10 @@ public class RechercheRepository {
     }
 
 
-    public List<Recherche> getOldestNewRecherches() {
+    public List<Recherche> getPendingRecherches(int limit) {
         TypedQuery<Recherche> query =
                 em.createQuery("SELECT r FROM Recherche r where status=0 order by r.rechercheID", Recherche.class);
-        return query.setMaxResults(5).getResultList();
+        return query.setMaxResults(limit).getResultList();
     }
 
     public void mergeRecherche(Recherche recherche) {

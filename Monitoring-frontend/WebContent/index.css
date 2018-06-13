@@ -1,0 +1,28 @@
+
+/*#inputs {*/
+
+    /*margin-top: 5%;*/
+    /*margin-left:5%;*/
+    /*width: 40%;*/
+/*}*/
+/*.form {*/
+    /*white-space: nowrap*/
+/*}*/
+
+/*.label {*/
+    /*display: inline;*/
+/*}*/
+/*.¸input {*/
+    /*display: inline;*/
+/*}*/
+
+.container {
+    margin-left:5%;
+    margin-top: 20px;
+    width: 50%;
+}
+
+#recherches.table {
+    width: 90%;
+    margin-left:5%;
+}

@@ -2,11 +2,8 @@ package ca.qc.banq.sqtd.z3950.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import javax.persistence.*;
+import java.util.List;
 
 @Entity
 public class Terme {
@@ -19,6 +16,9 @@ public class Terme {
     @JoinColumn(name = "recherche_id")
     @JsonIgnore
     private Recherche recherche;
+
+    @OneToMany(mappedBy="terme")
+    private List<Resultat> resultats;
 
     @Column(name = "attribut_id")
     private Integer attributBib1;
@@ -51,6 +51,14 @@ public class Terme {
 
     public void setRecherche(Recherche recherche) {
         this.recherche = recherche;
+    }
+
+    public List<Resultat> getResultats() {
+        return resultats;
+    }
+
+    public void setResultats(List<Resultat> resultats) {
+        this.resultats = resultats;
     }
 
     public Integer getAttributBib1() {

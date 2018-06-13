@@ -2,10 +2,10 @@
 $(document).ready(function() {
     $.ajax({
         type: "GET",
-        url: "/recherches?offset=40&maxResult=40",
+        url: "/recherches?offset=0&maxResult=100",
         dataType: "json",
         success: function(response){
-            var tbody = $("#example").find('tbody');
+            var tbody = $("#recherches").find('tbody');
             jQuery.each(response, function(i,data) {
                 tbody.append(recherche2tr(data));
             });
@@ -24,6 +24,12 @@ function recherche2tr(recherche) {
         return "<td rowspan=" + rowspan + ">" + (content || "") + "</td>";
     }
 
+    function collectBiblioIDs(terme) {
+        return jQuery.map(terme.resultats, function(resultat, i) {
+            return resultat.biblioID
+        });
+    }
+
     var result = "";
     $.each(termes, function( index, terme ) {
         result += "<tr>"
@@ -31,11 +37,12 @@ function recherche2tr(recherche) {
                 td(nbTermes, recherche.rechercheID) +
                 td(nbTermes, recherche.usagerID) +
                 td(nbTermes, recherche.timestamp.substring(0, 10)) +
-                td(nbTermes, recherche.timestamp.substring(11, 16))
+                td(nbTermes, recherche.timestamp.substring(11, 16)) +
+                td(nbTermes, recherche.status)
                 : "")
             + td(1, terme.typeNumeroNormalise || "")
             + td(1, terme.numeroNormalise || "")
-            + td(1, "")  // FIXME - no SQTD
+            + td(1, collectBiblioIDs(terme).join(", "))
             + "</tr>"
     });
     return result;
