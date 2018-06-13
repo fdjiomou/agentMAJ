@@ -15,6 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpServerErrorException;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -40,10 +41,12 @@ public class GUappsWSClient {
 
     private static final Logger logger = LoggerFactory.getLogger(GUappsWSClient.class);
 
-    public void udpateDemandesTraitement(List<Recherche> recherches)
+    public void udpateDemandesTraitement(Recherche recherche)
             throws ParserConfigurationException, TransformerException,
-            HttpServerErrorException {
-        Document xmlDocument = marshallRechercheToXML(recherches);
+            HttpServerErrorException,  // error 5xx
+            ResourceAccessException    // network I/O Error
+    {
+        Document xmlDocument = marshallRechercheToXML(recherche);
 
         RestTemplate restTemplate = new RestTemplate();
 
@@ -71,7 +74,7 @@ public class GUappsWSClient {
     }
 
 
-    private Document marshallRechercheToXML(List<Recherche> recherches) throws ParserConfigurationException {
+    private Document marshallRechercheToXML(Recherche recherche) throws ParserConfigurationException {
         DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
         DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
 
@@ -80,48 +83,46 @@ public class GUappsWSClient {
         Element rootElement = doc.createElementNS("http://sqtd.banq.qc.ca/ws/z3950/recherche", "z3950RecherchesDefinition");
         doc.appendChild(rootElement);
 
-        for (Recherche recherche: recherches) {
-            Element rechercheElement = doc.createElement("recherche");
-            rootElement.appendChild(rechercheElement);
+        Element rechercheElement = doc.createElement("recherche");
+        rootElement.appendChild(rechercheElement);
 
-            Element rechercheId = doc.createElement("recherche_id");
-            rechercheId.appendChild(doc.createTextNode(recherche.getRechercheID().toString()));
-            rechercheElement.appendChild(rechercheId);
+        Element rechercheId = doc.createElement("recherche_id");
+        rechercheId.appendChild(doc.createTextNode(recherche.getRechercheID().toString()));
+        rechercheElement.appendChild(rechercheId);
 
-            Element username = doc.createElement("username");
-            username.appendChild(doc.createTextNode(recherche.getUsagerID().toString()));
-            rechercheElement.appendChild(username);
+        Element username = doc.createElement("username");
+        username.appendChild(doc.createTextNode(recherche.getUsagerID().toString()));
+        rechercheElement.appendChild(username);
 
-            // ajout des termes
-            for (Terme terme : recherche.getTermes()) {
-                Element termeElement = doc.createElement("terme");
-                termeElement.setAttribute("noNormalise", terme.getNumeroNormalise());
-                termeElement.setAttribute("typeNoNormalise", terme.getTypeNumeroNormalise());
-                if (terme.isOuvrageQuebecois() != null) {
-                    termeElement.setAttribute("ouvrageQuebecois", terme.isOuvrageQuebecois() ? "1" : "0");
-                }
-                if (terme.isOuvrageFrancophone() != null) {
-                    termeElement.setAttribute("ouvrageFrancophone", terme.isOuvrageFrancophone() ? "1" : "0");
-                }
-                rechercheElement.appendChild(termeElement);
+        // ajout des termes
+        for (Terme terme : recherche.getTermes()) {
+            Element termeElement = doc.createElement("terme");
+            termeElement.setAttribute("noNormalise", terme.getNumeroNormalise());
+            termeElement.setAttribute("typeNoNormalise", terme.getTypeNumeroNormalise());
+            if (terme.isOuvrageQuebecois() != null) {
+                termeElement.setAttribute("ouvrageQuebecois", terme.isOuvrageQuebecois() ? "1" : "0");
+            }
+            if (terme.isOuvrageFrancophone() != null) {
+                termeElement.setAttribute("ouvrageFrancophone", terme.isOuvrageFrancophone() ? "1" : "0");
+            }
+            rechercheElement.appendChild(termeElement);
 
-                // ajout des notices
-                for (Resultat resultat : terme.getResultats()) {
-                    Element resultatElement = doc.createElement("notice");
+            // ajout des notices
+            for (Resultat resultat : terme.getResultats()) {
+                Element resultatElement = doc.createElement("notice");
 
-                    Element biblioID = doc.createElement("biblioID");
-                    biblioID.appendChild(doc.createTextNode(String.valueOf(resultat.getBiblioID())));
-                    resultatElement.appendChild(biblioID);
+                Element biblioID = doc.createElement("biblioID");
+                biblioID.appendChild(doc.createTextNode(String.valueOf(resultat.getBiblioID())));
+                resultatElement.appendChild(biblioID);
 
-                    Element niveauTraitement = doc.createElement("niveauTraitement");
-                    niveauTraitement.appendChild(doc.createTextNode(String.valueOf(resultat.getNiveauTraitement())));
-                    resultatElement.appendChild(niveauTraitement);
+                Element niveauTraitement = doc.createElement("niveauTraitement");
+                niveauTraitement.appendChild(doc.createTextNode(String.valueOf(resultat.getNiveauTraitement())));
+                resultatElement.appendChild(niveauTraitement);
 
-                    Element noticePrincipale = doc.createElement("noticePrincipale");
-                    noticePrincipale.appendChild(doc.createTextNode(String.valueOf(resultat.isNoticePrincipale())));
-                    resultatElement.appendChild(noticePrincipale);
-                    termeElement.appendChild(resultatElement);
-                }
+                Element noticePrincipale = doc.createElement("noticePrincipale");
+                noticePrincipale.appendChild(doc.createTextNode(String.valueOf(resultat.isNoticePrincipale())));
+                resultatElement.appendChild(noticePrincipale);
+                termeElement.appendChild(resultatElement);
             }
         }
 

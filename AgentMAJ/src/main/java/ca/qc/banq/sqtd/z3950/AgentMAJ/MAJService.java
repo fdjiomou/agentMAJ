@@ -1,6 +1,5 @@
 package ca.qc.banq.sqtd.z3950.AgentMAJ;
 
-import ca.qc.banq.sqtd.z3950.AgentMAJ.config.AppConfig;
 import ca.qc.banq.sqtd.z3950.AgentMAJ.ws.GUappsWSClient;
 import ca.qc.banq.sqtd.z3950.repository.RechercheRepository;
 import ca.qc.banq.sqtd.z3950.model.Recherche;
@@ -14,10 +13,8 @@ import org.springframework.web.client.HttpServerErrorException;
 import javax.transaction.Transactional;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
-import javax.xml.ws.WebServiceContext;
 import javax.xml.ws.WebServiceException;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 
 
 @Component
@@ -32,33 +29,25 @@ public class MAJService {
     @Autowired
     private GUappsWSClient guAppsWSClient;
 
-    @Autowired
-    private AppConfig appConfig;
-
     @Transactional
-    public int postPendingRecherchesToGuApps() throws ParserConfigurationException, TransformerException {
-        int batchSize = appConfig.getBatchSize();
-        List<Recherche> recherches = rechercheRepository.getPendingRecherches(batchSize);
-        int count = recherches.size();
+    public boolean postPendingRechercheToGuApps() throws ParserConfigurationException, TransformerException {
+        Recherche recherche = rechercheRepository.getFirstPendingRecherche();
 
-        if (count > 0) {
+        if (recherche != null) {
             try {
-                for (Recherche recherche : recherches) {
-                    logger.info("Posting Recherche ID={} to GUapps...", recherche.getRechercheID());
-                    guAppsWSClient.udpateDemandesTraitement(recherches);
-                    logger.info("Posting Recherche ID={} to GUapps DONE");
-                    recherche.setStatus(1);
-                    rechercheRepository.mergeRecherche(recherche);
-                }
+                logger.info("Posting Recherche ID={} to GUapps...", recherche.getRechercheID());
+                guAppsWSClient.udpateDemandesTraitement(recherche);
+                logger.info("Posting Recherche ID={} to GUapps DONE", recherche.getRechercheID());
+                recherche.setStatus(1);
+                rechercheRepository.mergeRecherche(recherche);
             } catch (WebServiceException | HttpServerErrorException e) {  // server returner some HTTP error ode
                 logger.error("Erreur lors de l'appel du Web service de GUapps", e);
-                for (Recherche recherche : recherches) {
-                    recherche.setStatus(2);
-                    rechercheRepository.mergeRecherche(recherche);
-                }
+                recherche.setStatus(2);
+                rechercheRepository.mergeRecherche(recherche);
             }
+            return true;
+        } else {
+            return false;
         }
-
-        return count;
     }
 }

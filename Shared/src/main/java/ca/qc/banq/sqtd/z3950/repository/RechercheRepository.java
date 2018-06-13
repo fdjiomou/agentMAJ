@@ -35,10 +35,15 @@ public class RechercheRepository {
     }
 
 
-    public List<Recherche> getPendingRecherches(int limit) {
+    public Recherche getFirstPendingRecherche() {
         TypedQuery<Recherche> query =
                 em.createQuery("SELECT r FROM Recherche r where status=0 order by r.rechercheID", Recherche.class);
-        return query.setMaxResults(limit).getResultList();
+        List<Recherche> result = query.setMaxResults(1).getResultList();
+        if (result.size() > 0) {
+            return result.get(0);
+        } else {
+            return null;
+        }
     }
 
     public void mergeRecherche(Recherche recherche) {

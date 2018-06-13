@@ -21,8 +21,6 @@ public class AppConfig {
 
     private String sqtdServer;
 
-    private int batchSize;
-
     @PostConstruct
     public void init()  {
 
@@ -40,18 +38,11 @@ public class AppConfig {
 
         sqtdServer = env.getProperty("AgentMAJ.sqtdServer");
 
-        try {
-            batchSize = Integer.parseInt(env.getProperty("AgentMAJ.batchSize"));
-        } catch (NumberFormatException e) {
-            logger.error("Invalid setting for AgentMAJ.batchSize: " + env.getProperty("AgentMAJ.batchSize"));
-        }
-
         logger.info("Starting monitoring with the following configuration:");
         logger.info(String.format("   httpConnectTimeout: %d", httpConnectTimeout));
         logger.info(String.format("   httpReadTimeout:    %d", httpReadTimeout));
         logger.info(String.format("   sqtdServer:         %s", sqtdServer));
         logger.info(String.format("   polling schedule:   %s", env.getProperty("AgentMAJ.polling.schedule")));
-        logger.info(String.format("   batchSize:          %s", batchSize));
     }
 
 
@@ -69,9 +60,5 @@ public class AppConfig {
 
     public String getSqtdServer() {
         return sqtdServer;
-    }
-
-    public int getBatchSize() {
-        return batchSize;
     }
 }

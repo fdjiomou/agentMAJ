@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.ResourceAccessException;
 
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.Semaphore;
@@ -30,16 +31,17 @@ public class ScheduledTasks {
             logger.debug("scheduledPolling() acquired mutex");
             try {
                 while (true) {
-                    int count = majService.postPendingRecherchesToGuApps();
+                    boolean isPendingRecherche = majService.postPendingRechercheToGuApps();
 
-                    if (count == 0) {
+                    if (!isPendingRecherche) {
                         logger.debug("No more recherche to post to GUapps");
                         break;
                     }
                 }
+            } catch (ResourceAccessException e) {
+                logger.error("ResourceAccessException in scheduledPolling(), ending task.", e);
             } catch (Exception e) {
-                logger.error("Exception in scheduledPolling(), ending task.", e);
-                e.printStackTrace();
+                logger.error("!!!! Unhandled exception in scheduledPolling(), ending task.", e);
             } finally {
                 mutex.release();
                 logger.debug("scheduledPolling() released mutex");
