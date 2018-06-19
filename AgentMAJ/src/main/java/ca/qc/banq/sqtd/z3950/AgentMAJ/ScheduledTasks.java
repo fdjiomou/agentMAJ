@@ -28,7 +28,6 @@ public class ScheduledTasks {
 
         boolean acquired = mutex.tryAcquire();
         if (acquired) {
-            logger.debug("scheduledPolling() acquired mutex");
             try {
                 while (true) {
                     boolean isPendingRecherche = majService.postPendingRechercheToGuApps();
@@ -44,7 +43,6 @@ public class ScheduledTasks {
                 logger.error("!!!! Unhandled exception in scheduledPolling(), ending task.", e);
             } finally {
                 mutex.release();
-                logger.debug("scheduledPolling() released mutex");
             }
         } else {
             logger.debug("Scheduled polling task is already running, skipping.");

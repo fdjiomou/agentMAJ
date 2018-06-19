@@ -29,9 +29,6 @@ public class Terme {
     @Column(name = "ouvrage_francophone")
     private Boolean ouvrageFrancophone;   // nullable
 
-    @Column(name = "ouvrage_quebecois")
-    private Boolean ouvrageQuebecois;     // nullable
-
 
     /*
      * Getters and setters
@@ -92,13 +89,5 @@ public class Terme {
 
     public void setOuvrageFrancophone(Boolean ouvrageFrancophone) {
         this.ouvrageFrancophone = ouvrageFrancophone;
-    }
-
-    public Boolean isOuvrageQuebecois() {
-        return ouvrageQuebecois;
-    }
-
-    public void setOuvrageQuebecois(Boolean ouvrageQuebecois) {
-        this.ouvrageQuebecois = ouvrageQuebecois;
     }
 }

@@ -1,6 +1,5 @@
 package ca.qc.banq.sqtd.z3950.AgentMAJ.ws;
 
-import ca.qc.banq.sqtd.z3950.AgentMAJ.MAJService;
 import ca.qc.banq.sqtd.z3950.AgentMAJ.config.AppConfig;
 import ca.qc.banq.sqtd.z3950.model.Recherche;
 import ca.qc.banq.sqtd.z3950.model.Resultat;
@@ -23,7 +22,6 @@ import org.w3c.dom.Element;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.transform.Result;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
@@ -31,7 +29,6 @@ import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.ws.WebServiceException;
 import java.io.ByteArrayOutputStream;
-import java.util.List;
 
 @Component
 public class GUappsWSClient {
@@ -99,9 +96,6 @@ public class GUappsWSClient {
             Element termeElement = doc.createElement("terme");
             termeElement.setAttribute("noNormalise", terme.getNumeroNormalise());
             termeElement.setAttribute("typeNoNormalise", terme.getTypeNumeroNormalise());
-            if (terme.isOuvrageQuebecois() != null) {
-                termeElement.setAttribute("ouvrageQuebecois", terme.isOuvrageQuebecois() ? "1" : "0");
-            }
             if (terme.isOuvrageFrancophone() != null) {
                 termeElement.setAttribute("ouvrageFrancophone", terme.isOuvrageFrancophone() ? "1" : "0");
             }
