@@ -2,7 +2,7 @@
 $(document).ready(function() {
     $.ajax({
         type: "GET",
-        url: "/recherches?offset=0&maxResult=100",
+        url: "recherches?offset=0&maxResult=100",
         dataType: "json",
         success: function(response){
             var tbody = $("#recherches").find('tbody');
