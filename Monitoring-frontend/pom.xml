@@ -17,29 +17,32 @@
     </properties>
 
     <build>
-        <plugins>
-            <plugin>
-                <artifactId>maven-war-plugin</artifactId>
-                <version>${version.war.plugin}</version>
-                <configuration>
-                    <!-- Java EE 7 doesn't require web.xml, Maven needs to catch up! -->
-                    <failOnMissingWebXml>false</failOnMissingWebXml>
-                    <archive>
-                        <manifest>
-                            <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
-                        </manifest>
-                    </archive>
 
-                    <webResources>
-                        <resource>
-                            <directory>WebContent</directory>
-                            <targetPath>/</targetPath>
-                        </resource>
-                    </webResources>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <artifactId>maven-war-plugin</artifactId>
+                    <version>${version.war.plugin}</version>
+                    <configuration>
+                        <!-- Java EE 7 doesn't require web.xml, Maven needs to catch up! -->
+                        <failOnMissingWebXml>false</failOnMissingWebXml>
+                        <archive>
+                            <manifest>
+                                <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+                            </manifest>
+                        </archive>
 
-                </configuration>
+                        <webResources>
+                            <resource>
+                                <directory>WebContent</directory>
+                                <targetPath>/</targetPath>
+                            </resource>
+                        </webResources>
 
-            </plugin>
-        </plugins>
+                    </configuration>
+
+                </plugin>
+            </plugins>
+        </pluginManagement>
     </build>
 </project>
