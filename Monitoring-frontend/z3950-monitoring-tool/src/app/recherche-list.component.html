@@ -1,4 +1,46 @@
-<p>
-  recherche-list works!
-</p>
+<table id="recherches" class="table">
+  <thead>
+  <tr>
+    <th>ID<br>Recherche</th>
+    <th>Utilisateur</th>
+    <th>Date</th>
+    <th>Heure</th>
+    <th>Statut</th>
+    <th>Type</th>
+    <th>No. Normalisé</th>
+    <th>No. SQTD</th>
+  </tr>
+  </thead>
 
+  <tbody>
+
+  <tr *ngFor="let row of generateRowData(recherches)">
+    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
+      {{row.recherche.rechercheID }}
+    </td>
+    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
+      {{row.recherche.usagerID }}
+    </td>
+    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
+      {{row.recherche.timestamp && row.recherche.timestamp.substring(0, 10)}}
+    </td>
+    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
+      {{row.recherche.timestamp && row.recherche.timestamp.substring(11, 16)}}
+    </td>
+    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
+      {{row.recherche.status}}
+    </td>
+    <td>
+      {{row.terme.typeNumeroNormalise || ""}}
+    </td>
+    <td>
+      {{row.terme.numeroNormalise || ""}}
+    </td>
+    <td>
+      {{row.terme ? presentBiblioIds(row.terme) : ""}}
+    </td>
+  </tr>
+
+  </tbody>
+
+</table>
