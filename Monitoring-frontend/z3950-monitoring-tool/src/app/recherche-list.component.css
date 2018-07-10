@@ -3,3 +3,7 @@
     width: 90%;
     margin-left:5%;
 }
+
+tr {
+    line-height: 1.1;
+}

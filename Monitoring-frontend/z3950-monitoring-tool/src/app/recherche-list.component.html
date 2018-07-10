@@ -1,4 +1,4 @@
-<table id="recherches" class="table">
+<table id="recherches" class="table table-sm">
   <thead>
   <tr>
     <th>ID<br>Recherche</th>
@@ -14,7 +14,7 @@
 
   <tbody>
 
-  <tr *ngFor="let row of generateRowData(recherches)">
+  <tr *ngFor="let row of rowData">
     <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
       {{row.recherche.rechercheID }}
     </td>
