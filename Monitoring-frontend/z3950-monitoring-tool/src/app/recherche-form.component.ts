@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
@@ -6,6 +6,7 @@ import { FormControl, FormGroup } from '@angular/forms';
   templateUrl: './recherche-form.component.html',
   styleUrls: ['./recherche-form.component.css']
 })
+
 export class RechercheFormComponent implements OnInit {
 
     constructor() { }
@@ -14,8 +15,22 @@ export class RechercheFormComponent implements OnInit {
         pageSize: new FormControl(50)
     });
 
+    @Output() filterChanged = new EventEmitter<FilterState>();
+
     ngOnInit() {
         // this.formGroup.controls.pageSize.setValue(50);
     }
 
+    onSubmit(formValue) {
+        console.log(JSON.stringify(formValue));
+        this.filterChanged.emit({
+            pageSize: formValue.pageSize
+        });
+    }
 }
+
+
+export interface FilterState {
+    pageSize: number;
+}
+

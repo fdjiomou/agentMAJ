@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RechercheService, Recherche } from './recherche.service';
+import { FilterState } from "./recherche-form.component";
 
 
 @Component({
@@ -11,25 +12,28 @@ export class RechercheListComponent implements OnInit {
 
     recherches = [];
     rowData = [];
+    filteState: FilterState;
 
     constructor(private rechercheService: RechercheService) {
     }
 
-    ngOnInit() {
-        // console.log("loading recherches...");
-        this.loadRecherches();
+    ngOnInit(): void {
     }
 
+    onFilterChanged(filterState: FilterState){
+        console.log('In RechercheListComponent ' + JSON.stringify(filterState));
+        this.filteState = filterState;
+        this.loadRecherches();
+    }
 
     loadRecherches() {
         console.log('loading recherches...');
         const _this = this;
-        this.rechercheService.getRecherches().subscribe(function(data:Recherche[]) {
+        this.rechercheService.getRecherches(this.filteState.pageSize).subscribe(function(data:Recherche[]) {
             _this.recherches = data;
             _this.generateRowData();
         });
     }
-
 
     generateRowData() {
         const rows = [];

@@ -1,5 +1,5 @@
 <form [formGroup]="formGroup"
-      (ngSubmit)="onSubmit(form.value)">
+      (ngSubmit)="onSubmit(formGroup.value)">
   <ul>
     <li>
       <label for="pageSize">Résultats par page</label>
@@ -7,7 +7,9 @@
         <option value="50">50</option>
         <option value="100">100</option>
         <option value="200">200</option>
+        <option value="500">500</option>
       </select>
     </li>
   </ul>
+  <button type="submit">Soumettre</button>
 </form>

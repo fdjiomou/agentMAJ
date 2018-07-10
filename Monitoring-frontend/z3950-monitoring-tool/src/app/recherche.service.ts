@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 
 @Injectable()
 export class RechercheService {
@@ -9,9 +9,9 @@ export class RechercheService {
     // http://localhost:8085/recherches
 
 
-    getRecherches() {
+    getRecherches(maxResult) {
         const url = 'http://localhost:8085/recherches';
-        return this.http.get<Recherche[]>(url);
+        return this.http.get<Recherche[]>(url, { params: new HttpParams().set('maxResult', maxResult) });
     }
 
 
