@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
+import {Moment} from "moment";
 
 @Injectable()
 export class RechercheService {
@@ -9,9 +10,18 @@ export class RechercheService {
     // http://localhost:8085/recherches
 
 
-    getRecherches(maxResult) {
+    getRecherches(maxResult: number, dateDebut: Moment, dateFin: Moment) {
         const url = 'http://localhost:8085/recherches';
-        return this.http.get<Recherche[]>(url, { params: new HttpParams().set('maxResult', maxResult) });
+        let params = new HttpParams().set('maxResult', '' + maxResult);
+        if (dateDebut) {
+            params = params.set('dateDebut', dateDebut.format('YYYY-MM-DD'));
+        }
+        if (dateFin) {
+            params = params.set('dateFin', dateFin.format('YYYY-MM-DD'));
+        }
+        console.log('params: ' + JSON.stringify(params));
+
+        return this.http.get<Recherche[]>(url, { params: params });
     }
 
 

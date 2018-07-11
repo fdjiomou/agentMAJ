@@ -14,8 +14,6 @@ export class AppComponent {
     @ViewChild(RechercheFormComponent) rechercheForm;
 
     ngOnInit() {
-        this.rechercheList.onFilterChanged(this.rechercheForm.formGroup.value);
-        // console.log("loading recherches...");
-        // this.loadRecherches();
+        this.rechercheForm.onSubmit();
     }
 }

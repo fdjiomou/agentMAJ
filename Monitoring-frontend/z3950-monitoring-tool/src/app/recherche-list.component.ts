@@ -29,10 +29,13 @@ export class RechercheListComponent implements OnInit {
     loadRecherches() {
         console.log('loading recherches...');
         const _this = this;
-        this.rechercheService.getRecherches(this.filteState.pageSize).subscribe(function(data:Recherche[]) {
-            _this.recherches = data;
-            _this.generateRowData();
-        });
+        this.rechercheService.getRecherches(this.filteState.pageSize,
+                                            this.filteState.dateDebut,
+                                            this.filteState.dateFin)
+            .subscribe(function(data:Recherche[]) {
+                _this.recherches = data;
+                _this.generateRowData();
+            });
     }
 
     generateRowData() {
