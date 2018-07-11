@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { RechercheService, Recherche } from './recherche.service';
 import { FilterState } from "./recherche-form.component";
+import {HttpResponse} from "@angular/common/http";
 
 
 @Component({
@@ -11,6 +12,7 @@ import { FilterState } from "./recherche-form.component";
 export class RechercheListComponent implements OnInit {
 
     recherches = [];
+    recherchesCount = [];
     rowData = [];
     filteState: FilterState;
 
@@ -32,8 +34,10 @@ export class RechercheListComponent implements OnInit {
         this.rechercheService.getRecherches(this.filteState.pageSize,
                                             this.filteState.dateDebut,
                                             this.filteState.dateFin)
-            .subscribe(function(data:Recherche[]) {
-                _this.recherches = data;
+            .subscribe(function(response : HttpResponse) {
+                _this.recherchesCount = response.body['total-count'];
+                _this.recherches = response.body['recherches'];
+                console.log('totalCount:' + _this.recherchesCount);
                 _this.generateRowData();
             });
     }

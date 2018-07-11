@@ -1,6 +1,7 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpParams, HttpResponse} from '@angular/common/http';
 import {Moment} from "moment";
+import {Observable} from "rxjs/internal/Observable";
 
 @Injectable()
 export class RechercheService {
@@ -9,8 +10,7 @@ export class RechercheService {
 
     // http://localhost:8085/recherches
 
-
-    getRecherches(maxResult: number, dateDebut: Moment, dateFin: Moment) {
+    getRecherches(maxResult: number, dateDebut: Moment, dateFin: Moment) : Observable<HttpResponse<Recherche[]>> {
         const url = 'http://localhost:8085/recherches';
         let params = new HttpParams().set('maxResult', '' + maxResult);
         if (dateDebut) {
@@ -21,7 +21,7 @@ export class RechercheService {
         }
         console.log('params: ' + JSON.stringify(params));
 
-        return this.http.get<Recherche[]>(url, { params: params });
+        return this.http.get<Recherche[]>(url, { observe: 'response', params: params});
     }
 
 
