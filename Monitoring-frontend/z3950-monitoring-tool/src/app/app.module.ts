@@ -10,6 +10,7 @@ import { RechercheFormComponent } from './recherche-form.component';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDatepickerModule, MatPaginatorIntl, MatPaginatorModule } from '@angular/material';
+import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 
 @NgModule({
     declarations: [
@@ -24,7 +25,8 @@ import { MatDatepickerModule, MatPaginatorIntl, MatPaginatorModule } from '@angu
         MatDatepickerModule,
         MatMomentDateModule,
         MatPaginatorModule,
-        NoopAnimationsModule
+        NoopAnimationsModule,
+        LoadingBarHttpClientModule
     ],
     providers: [RechercheService,
         { provide: LOCALE_ID, useValue: "fr-CA" },
