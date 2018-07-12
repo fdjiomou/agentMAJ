@@ -10,9 +10,10 @@ export class RechercheService {
 
     // http://localhost:8085/recherches
 
-    getRecherches(maxResult: number, dateDebut: Moment, dateFin: Moment) : Observable<HttpResponse<Recherche[]>> {
+    getRecherches(offset: number, maxResult: number, dateDebut: Moment, dateFin: Moment) : Observable<HttpResponse<Recherche[]>> {
         const url = 'http://localhost:8085/recherches';
-        let params = new HttpParams().set('maxResult', '' + maxResult);
+        let params = new HttpParams().set('maxResult', '' + maxResult)
+                                     .set('offset', '' + offset);
         if (dateDebut) {
             params = params.set('dateDebut', dateDebut.format('YYYY-MM-DD'));
         }

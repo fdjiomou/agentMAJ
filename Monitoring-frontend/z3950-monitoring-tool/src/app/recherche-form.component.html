@@ -2,29 +2,20 @@
       (ngSubmit)="onSubmit()">
   <ul>
     <li>
-      <label for="pageSize">Résultats par page:</label>
-      <select name="pageSize" id="pageSize" formControlName="pageSize">
-        <option value="50">50</option>
-        <option value="100">100</option>
-        <option value="200">200</option>
-        <option value="500">500</option>
-      </select>
-    </li>
-
-    <li>
       <label for="dateDebut">Date de début:</label>
-      <input matInput id="dateDebut" [matDatepicker]="picker1" placeholder="Choisir une date" formControlName="dateDebut">
+      <input matInput id="dateDebut" [matDatepicker]="picker1" placeholder="AAAA-MM-JJ" formControlName="dateDebut">
       <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
       <mat-datepicker #picker1></mat-datepicker>
     </li>
     <li>
       <label for="dateFin">Date de fin:</label>
-      <input matInput id="dateFin" [matDatepicker]="picker2" placeholder="Choisir une date" formControlName="dateFin">
+      <input matInput id="dateFin" [matDatepicker]="picker2" placeholder="AAAA-MM-JJ" formControlName="dateFin">
       <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
       <mat-datepicker #picker2></mat-datepicker>
     </li>
     <li>
-      <button type="submit">Soumettre</button>
+      <label for="submit"></label>
+      <button id="submit" mat-raised-button type="submit">Soumettre</button>
 
     </li>
   </ul>

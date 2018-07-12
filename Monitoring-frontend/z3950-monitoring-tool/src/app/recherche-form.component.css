@@ -1,17 +1,24 @@
 :host {
     display: block;
-    padding: 10px;
+    padding: 0px 10px;
 }
 ul {
     list-style-type: none;
     padding: 0;
 }
 ul li {
-    margin: 10px 0;
+    margin: 4px 0px;
 }
 header, label {
     color: #53ace4;
     margin-right: 10px;
+
+    display:inline-block;
+    *display: inline;     /* for IE7*/
+    zoom:1;              /* for IE7*/
+    float: left;
+    width: 110px;
+    text-align: right;
 }
 input, select {
     /*background-color: #29394b;*/
@@ -38,17 +45,18 @@ input[required].ng-invalid:not(.required-invalid) {
 #year {
     width: 50px;
 }
-button[type=submit] {
-    background-color: #45bf94;
-    border: 0;
-    padding: 10px;
-    font-size: 1em;
-    border-radius: 4px;
-    color: #ffffff;
-    cursor: pointer;
-}
-button[type=submit]:disabled {
-    background-color: #333;
-    color: #666;
-    cursor: default;
-}
+/*
+/*button[type=submit] {*/
+    /*background-color: #45bf94;*/
+    /*border: 0;*/
+    /*padding: 10px;*/
+    /*font-size: 1em;*/
+    /*border-radius: 4px;*/
+    /*color: #ffffff;*/
+    /*cursor: pointer;*/
+/*}*/
+/*button[type=submit]:disabled {*/
+    /*background-color: #333;*/
+    /*color: #666;*/
+    /*cursor: default;*/
+/*}*/

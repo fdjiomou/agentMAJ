@@ -1,5 +1,10 @@
 
-{{recherchesCount}} recherches
+<mat-paginator [length]="recherchesCount"
+               [pageSize]="pageSize"
+               [pageSizeOptions]="pageSizeOptions"
+               (page)="pageEvent = onPageEvent($event)">
+</mat-paginator>
+
 
 <table id="recherches" class="table table-sm">
   <thead>

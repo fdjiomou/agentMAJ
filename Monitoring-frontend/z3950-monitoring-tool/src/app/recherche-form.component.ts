@@ -14,7 +14,6 @@ export class RechercheFormComponent implements OnInit {
     constructor() { }
 
     formGroup = new FormGroup ({
-        pageSize: new FormControl(50),
         dateDebut: new FormControl(),
         dateFin: new FormControl()
     });
@@ -27,7 +26,6 @@ export class RechercheFormComponent implements OnInit {
     onSubmit() {
         const formValue = this.formGroup.value;
         const filterState = {
-            pageSize: formValue.pageSize,
             dateDebut: formValue.dateDebut,
             dateFin: formValue.dateFin
         };
@@ -36,7 +34,6 @@ export class RechercheFormComponent implements OnInit {
 }
 
 export interface FilterState {
-    pageSize: number;
     dateDebut: Moment,
     dateFin: Moment
 }

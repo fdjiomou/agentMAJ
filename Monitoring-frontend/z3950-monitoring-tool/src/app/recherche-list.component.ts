@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Injectable, OnInit} from '@angular/core';
 import { RechercheService, Recherche } from './recherche.service';
 import { FilterState } from "./recherche-form.component";
-import {HttpResponse} from "@angular/common/http";
+import { HttpResponse } from "@angular/common/http";
+import {MatPaginatorIntl, PageEvent} from "@angular/material";
 
 
 @Component({
@@ -14,7 +15,10 @@ export class RechercheListComponent implements OnInit {
     recherches = [];
     recherchesCount = [];
     rowData = [];
-    filteState: FilterState;
+    filterState: FilterState;
+    pageSize = 50;
+    pageIndex = 0;
+    pageSizeOptions: number[] = [50, 100, 200, 500];
 
     constructor(private rechercheService: RechercheService) {
     }
@@ -24,17 +28,27 @@ export class RechercheListComponent implements OnInit {
 
     onFilterChanged(filterState: FilterState){
         console.log('In RechercheListComponent ' + JSON.stringify(filterState));
-        this.filteState = filterState;
+        this.filterState = filterState;
+        this.loadRecherches();
+    }
+
+    onPageEvent(event: PageEvent) {
+        console.log(JSON.stringify(event));
+        console.log(this.pageSize);
+        this.pageSize = event.pageSize;
+        this.pageIndex = event.pageIndex;
         this.loadRecherches();
     }
 
     loadRecherches() {
         console.log('loading recherches...');
         const _this = this;
-        this.rechercheService.getRecherches(this.filteState.pageSize,
-                                            this.filteState.dateDebut,
-                                            this.filteState.dateFin)
-            .subscribe(function(response : HttpResponse) {
+        const offset = this.pageIndex * this.pageSize;
+        this.rechercheService.getRecherches(offset,
+                                            this.pageSize,
+                                            this.filterState.dateDebut,
+                                            this.filterState.dateFin)
+            .subscribe(function(response : HttpResponse<any>) {
                 _this.recherchesCount = response.body['total-count'];
                 _this.recherches = response.body['recherches'];
                 console.log('totalCount:' + _this.recherchesCount);
@@ -76,11 +90,26 @@ export class RechercheListComponent implements OnInit {
     presentBiblioIds(terme) {
         if (!terme.resultats) {
             return '';
+        } else {
+            const biblioIDs = terme.resultats.map(
+                resultat => resultat.biblioID
+            );
+            return biblioIDs.join(', ');
         }
-        const biblioIDs = terme.resultats.map(
-            resultat => resultat.biblioID
-        );
-        return biblioIDs.join(', ');
     }
 
+}
+
+
+@Injectable()
+export class MatPaginationIntlService extends MatPaginatorIntl {
+    itemsPerPageLabel = 'Résultats par page:';
+
+    getRangeLabel = (page: number, pageSize: number, length: number) => {
+        if (length == 0 || pageSize == 0) { return `0 de ${length}`; }
+        length = Math.max(length, 0);
+        const startIndex = page * pageSize;
+        const endIndex = startIndex < length ? Math.min(startIndex + pageSize, length) : startIndex + pageSize;
+        return `${startIndex + 1} - ${endIndex} de ${length}`;
+    }
 }

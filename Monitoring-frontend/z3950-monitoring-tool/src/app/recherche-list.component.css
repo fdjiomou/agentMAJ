@@ -1,3 +1,7 @@
 tr {
     line-height: 1.1;
 }
+
+div.mat-paginator-container {
+    min-height: 40px;
+}
