@@ -28,12 +28,13 @@ public class MonitoringResource {
     private static final Logger logger = LoggerFactory.getLogger(MonitoringResource.class);
 
     @RequestMapping(value = "/recherches", method = RequestMethod.GET, produces = "application/json")
-    public ResponseEntity getRecherches(@RequestParam(value="offset", required=false) final Integer offset,
-                                        @RequestParam(value="maxResult", required=false) final Integer maxResult,
+    public ResponseEntity getRecherches(@RequestParam(value="offset", required=false) Integer offset,
+                                        @RequestParam(value="maxResult", required=false) Integer maxResult,
                                         @RequestParam(value="dateDebut", required=false) @DateTimeFormat(pattern="yyyy-MM-dd") LocalDate dateDebut,
-                                        @RequestParam(value="dateFin", required=false) @DateTimeFormat(pattern="yyyy-MM-dd") LocalDate dateFin) {
-        int count = rechercheRepository.getRecherchesCount(offset, maxResult, dateDebut, dateFin);
-        List<Recherche> recherches = rechercheRepository.getRecherches(offset, maxResult, dateDebut, dateFin);
+                                        @RequestParam(value="dateFin", required=false) @DateTimeFormat(pattern="yyyy-MM-dd") LocalDate dateFin,
+                                        @RequestParam(value="usagerID", required=false) String usagerID) {
+        int count = rechercheRepository.getRecherchesCount(dateDebut, dateFin, usagerID);
+        List<Recherche> recherches = rechercheRepository.getRecherches(offset, maxResult, dateDebut, dateFin, usagerID);
 
         // NOTE: Il serait préférable de retourner la header X-Total-Count plutôt mais
         // ceci pose des problèmes de CORS en développement (Access-Control-Expose-Headers)

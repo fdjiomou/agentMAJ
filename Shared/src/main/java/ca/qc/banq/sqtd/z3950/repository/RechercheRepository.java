@@ -17,12 +17,12 @@ public class RechercheRepository {
     @PersistenceContext
     EntityManager em;
 
-    public List<Recherche> getRecherches(Integer offset, Integer maxResult, LocalDate dateDebut, LocalDate dateFin) {
-        final String whereClause = makeWhereClause(dateDebut, dateFin);
+    public List<Recherche> getRecherches(Integer offset, Integer maxResult, LocalDate dateDebut, LocalDate dateFin, String usagerID) {
+        final String whereClause = makeWhereClause(dateDebut, dateFin, usagerID);
         TypedQuery<Recherche> query =
                 em.createQuery("SELECT r FROM Recherche r " + whereClause + " order by r.rechercheID DESC ",
                                Recherche.class);
-        setQueryParameters(query, dateDebut, dateFin);
+        setQueryParameters(query, dateDebut, dateFin, usagerID);
 
         if (offset != null) {
             query.setFirstResult(offset);
@@ -33,25 +33,15 @@ public class RechercheRepository {
         return query.getResultList();
     }
 
-
-    public int getRecherchesCount(Integer offset, Integer maxResult, LocalDate dateDebut, LocalDate dateFin) {
-        final String whereClause = makeWhereClause(dateDebut, dateFin);
+    public int getRecherchesCount(LocalDate dateDebut, LocalDate dateFin, String usagerID) {
+        final String whereClause = makeWhereClause(dateDebut, dateFin, usagerID);
         TypedQuery<Number> query =
                 em.createQuery("SELECT Count(r) FROM Recherche r " + whereClause + " order by r.rechercheID", Number.class);
-        setQueryParameters(query, dateDebut, dateFin);
+        setQueryParameters(query, dateDebut, dateFin, usagerID);
         return ((Number)query.getSingleResult()).intValue();
     }
 
-    private void setQueryParameters(TypedQuery<?> query, LocalDate dateDebut, LocalDate dateFin) {
-        if (dateDebut != null) {
-            query.setParameter("dateDebut", java.util.Date.from(dateDebut.atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        }
-        if (dateFin != null) {
-            query.setParameter("dateFin", java.util.Date.from(dateFin.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        }
-    }
-
-    private String makeWhereClause(LocalDate dateDebut, LocalDate dateFin) {
+    private String makeWhereClause(LocalDate dateDebut, LocalDate dateFin, String usagerID) {
         List<String> conditions = new LinkedList<String>();
         if (dateDebut != null) {
             conditions.add("r.timestamp >= :dateDebut");
@@ -59,7 +49,22 @@ public class RechercheRepository {
         if (dateFin != null) {
             conditions.add("r.timestamp <= :dateFin");
         }
+        if (usagerID != null && usagerID.length() > 0) {
+            conditions.add("r.usagerID = :usagerID");
+        }
         return conditions.isEmpty() ? "" : " where " + String.join(" and ", conditions);
+    }
+
+    private void setQueryParameters(TypedQuery<?> query, LocalDate dateDebut, LocalDate dateFin, String usagerID) {
+        if (dateDebut != null) {
+            query.setParameter("dateDebut", java.util.Date.from(dateDebut.atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        }
+        if (dateFin != null) {
+            query.setParameter("dateFin", java.util.Date.from(dateFin.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        }
+        if (usagerID != null && usagerID.length() > 0) {
+            query.setParameter("usagerID", usagerID);
+        }
     }
 
 

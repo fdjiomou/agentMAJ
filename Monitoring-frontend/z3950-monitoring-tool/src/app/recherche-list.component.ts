@@ -47,7 +47,8 @@ export class RechercheListComponent implements OnInit {
         this.rechercheService.getRecherches(offset,
                                             this.pageSize,
                                             this.filterState.dateDebut,
-                                            this.filterState.dateFin)
+                                            this.filterState.dateFin,
+                                            this.filterState.usagerID)
             .subscribe(function(response : HttpResponse<any>) {
                 _this.recherchesCount = response.body['total-count'];
                 _this.recherches = response.body['recherches'];

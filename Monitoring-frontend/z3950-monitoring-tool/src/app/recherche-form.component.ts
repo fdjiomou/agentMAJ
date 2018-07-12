@@ -15,7 +15,8 @@ export class RechercheFormComponent implements OnInit {
 
     formGroup = new FormGroup ({
         dateDebut: new FormControl(),
-        dateFin: new FormControl()
+        dateFin: new FormControl(),
+        usagerID: new FormControl()
     });
 
     @Output() filterChanged = new EventEmitter<FilterState>();
@@ -27,7 +28,8 @@ export class RechercheFormComponent implements OnInit {
         const formValue = this.formGroup.value;
         const filterState = {
             dateDebut: formValue.dateDebut,
-            dateFin: formValue.dateFin
+            dateFin: formValue.dateFin,
+            usagerID: formValue.usagerID
         };
         this.filterChanged.emit(filterState);
     }
@@ -35,5 +37,6 @@ export class RechercheFormComponent implements OnInit {
 
 export interface FilterState {
     dateDebut: Moment,
-    dateFin: Moment
+    dateFin: Moment,
+    usagerID: String
 }
