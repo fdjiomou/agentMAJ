@@ -1,8 +1,8 @@
-import {Component, Injectable, OnInit} from '@angular/core';
-import { RechercheService, Recherche } from './recherche.service';
+import {Component, Injectable, OnInit, ApplicationRef, ViewChild} from '@angular/core';
+import { RechercheService } from './recherche.service';
 import { FilterState } from "./recherche-form.component";
 import { HttpResponse } from "@angular/common/http";
-import {MatPaginatorIntl, PageEvent} from "@angular/material";
+import {MatPaginator, MatPaginatorIntl, PageEvent} from "@angular/material";
 
 
 @Component({
@@ -20,6 +20,8 @@ export class RechercheListComponent implements OnInit {
     pageIndex = 0;
     pageSizeOptions: number[] = [50, 100, 200, 500];
 
+    @ViewChild(MatPaginator) paginator: MatPaginator;
+
     constructor(private rechercheService: RechercheService) {
     }
 
@@ -27,8 +29,9 @@ export class RechercheListComponent implements OnInit {
     }
 
     onFilterChanged(filterState: FilterState){
-        console.log('In RechercheListComponent ' + JSON.stringify(filterState));
         this.filterState = filterState;
+        this.pageIndex = 0;
+        this.paginator.pageIndex = 0;
         this.loadRecherches();
     }
 
@@ -41,7 +44,6 @@ export class RechercheListComponent implements OnInit {
     }
 
     loadRecherches() {
-        console.log('loading recherches...');
         const _this = this;
         const offset = this.pageIndex * this.pageSize;
         this.rechercheService.getRecherches(offset,
@@ -98,7 +100,6 @@ export class RechercheListComponent implements OnInit {
             return biblioIDs.join(', ');
         }
     }
-
 }
 
 
