@@ -3,7 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+    production: false,
+
+    // when running with 'ng serve' the Spring Boot backend is expected to run on port 8085
+    apiRoot: 'http://localhost:8085'
 };
 
 /*

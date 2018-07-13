@@ -8,8 +8,6 @@ import {RechercheFormComponent} from "./recherche-form.component";
     styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-    title = 'app';
-
     @ViewChild(RechercheListComponent) rechercheList;
     @ViewChild(RechercheFormComponent) rechercheForm;
 

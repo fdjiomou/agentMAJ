@@ -2,6 +2,7 @@ import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams, HttpResponse} from '@angular/common/http';
 import {Moment} from "moment";
 import {Observable} from "rxjs/internal/Observable";
+import { environment } from '../environments/environment';
 
 @Injectable()
 export class RechercheService {
@@ -13,7 +14,7 @@ export class RechercheService {
                   dateDebut: Moment,
                   dateFin: Moment,
                   usagerID: String) : Observable<HttpResponse<any>> {
-        const url = 'http://localhost:8085/recherches';
+        const url = environment.apiRoot + '/recherches';
         let params = new HttpParams().set('maxResult', '' + maxResult)
                                      .set('offset', '' + offset);
         if (dateDebut) {
@@ -25,12 +26,6 @@ export class RechercheService {
         if (usagerID && usagerID.length > 0) {
             params = params.set('usagerID', usagerID.trim());
         }
-        console.log('params: ' + JSON.stringify(params));
-
-        return this.http.get<Recherche[]>(url, { observe: 'response', params: params});
+        return this.http.get(url, {observe: 'response', params: params});
     }
-}
-
-export interface Recherche {
-
 }
