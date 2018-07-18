@@ -17,6 +17,15 @@ public class RechercheRepository {
     @PersistenceContext
     EntityManager em;
 
+    public List<Recherche> getRecherches(LocalDate date) {
+        final String whereClause = makeWhereClause(date, date, null);
+        TypedQuery<Recherche> query =
+                em.createQuery("SELECT r FROM Recherche r " + whereClause + " order by r.rechercheID ",
+                               Recherche.class);
+        setQueryParameters(query, date, date, null);
+        return query.getResultList();
+    }
+
     public List<Recherche> getRecherches(Integer offset, Integer maxResult, LocalDate dateDebut, LocalDate dateFin, String usagerID) {
         final String whereClause = makeWhereClause(dateDebut, dateFin, usagerID);
         TypedQuery<Recherche> query =

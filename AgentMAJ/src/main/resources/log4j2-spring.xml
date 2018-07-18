@@ -22,10 +22,14 @@
     <loggers>
         <root level="info">
             <appender-ref ref="RollingFile"/> <!-- And to a rotated file -->
+            <appender-ref ref="Console"/> <!-- And to a rotated file -->
         </root>
 
         <Logger name="ca.qc.banq" level="DEBUG" additivity="false">
             <Appender-ref ref="RollingFile" level="DEBUG" />
+        </Logger>
+        <Logger name="ca.qc.banq" level="DEBUG" additivity="false">
+            <Appender-ref ref="Console" level="DEBUG" />
         </Logger>
     </loggers>
 </configuration>
