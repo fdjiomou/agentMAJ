@@ -5,3 +5,9 @@ tr {
 div.mat-paginator-container {
     min-height: 40px;
 }
+
+td.numeros-sqtd {
+    max-width: 150px;
+    overflow: visible;
+    word-wrap: break-word;
+}
