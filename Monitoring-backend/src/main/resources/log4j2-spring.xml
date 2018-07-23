@@ -3,30 +3,30 @@
     <properties>
         <property name="name">monitoring</property>
         <property name="pattern">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</property>
+        <property name="file.level">${bundle:application:logging.file.level}</property>
+        <property name="console.level">${bundle:application:logging.console.level}</property>
     </properties>
     <appenders>
         <Console name="Console" target="SYSTEM_OUT">
             <PatternLayout pattern="${pattern}"/>
         </Console>
-        <RollingFile name="RollingFile" fileName="/u01/z3950/logs/${name}.log"
-                     filePattern="/u01/z3950/logs/${name}-%d{yyyy-MM-dd}-%i.log.gz">
+        <RollingFile name="File" fileName="/u01/z3950/logs/${name}.log"
+                     filePattern="/u01/z3950/logs/${name}-%d{yyyy-MM-dd}-%i.log.gz"
+                     createOnDemand="true" >
             <PatternLayout>
                 <pattern>${pattern}</pattern>
             </PatternLayout>
             <Policies>
                 <TimeBasedTriggeringPolicy /><!-- Rotated everyday -->
-                <SizeBasedTriggeringPolicy size="100 MB"/> <!-- Or every 100 MB -->
+                <SizeBasedTriggeringPolicy size="20 MB"/>
             </Policies>
         </RollingFile>
     </appenders>
     <loggers>
-        <root level="info">
-            <appender-ref ref="RollingFile"/> <!-- And to a rotated file -->
+        <root level="debug">
+            <appender-ref ref="File" level="${file.level}"/>
+            <appender-ref ref="Console" level="${console.level}"/>
         </root>
-
-        <Logger name="ca.qc.banq" level="DEBUG" additivity="false">
-            <Appender-ref ref="RollingFile" level="DEBUG" />
-        </Logger>
     </loggers>
 </configuration>
 

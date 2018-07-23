@@ -11,11 +11,5 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 @ComponentScan(basePackages = {"ca.qc.banq.sqtd.z3950.monitoring",
                                "ca.qc.banq.sqtd.z3950.repository"})
 @EntityScan(basePackages = "ca.qc.banq.sqtd.z3950.model")
-@PropertySources({
-        @PropertySource("classpath:config-defaults.properties"),
-        @PropertySource("classpath:config.properties")
-})
 public class SpringConfig {
-
-
 }
