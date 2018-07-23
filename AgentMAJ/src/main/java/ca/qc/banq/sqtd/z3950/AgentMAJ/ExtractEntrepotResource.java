@@ -31,11 +31,10 @@ public class ExtractEntrepotResource {
 
         for (Recherche recherche : recherches) {
             for (Terme terme : recherche.getTermes()) {
-                String line = String.format("\"%s\";\"%s\";\"%s\";\"%s\";\"%s\";\"%s\";\"%s\";\n",
+                String line = String.format("\"%s\";\"%s\";\"%s\";\"%s\";\"%s\";\"%s\";\n",
                                             recherche.getRechercheID(),
                                             recherche.getUsagerID(),
                                             recherche.getTimestamp(),
-                                            recherche.getUsagerID(),
                                             terme.getAttributBib1(),
                                             terme.getNumeroNormalise(),
                                             String.join(",", terme.getResultats()
