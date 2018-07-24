@@ -119,7 +119,7 @@
 
         <resources>
             <resource>
-                <directory>src/main/resources</directory>
+                <directory>src/main/profiles/common</directory>
             </resource>
         </resources>
     </build>
