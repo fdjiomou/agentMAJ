@@ -39,7 +39,6 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-
         <!-- Add Log4j2 Dependency-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -74,8 +73,7 @@
 
 
     <build>
-        <finalName>monitoring</finalName>
-
+        <finalName>monitoring-${project.version}-${profile-id}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -170,6 +168,9 @@
     <profiles>
         <profile>
             <id>local</id>
+            <properties>
+                <profile-id>local</profile-id>
+            </properties>
             <build>
                 <resources>
                     <resource>
@@ -180,6 +181,9 @@
         </profile>
         <profile>
             <id>local-vm</id>
+            <properties>
+                <profile-id>local-vm</profile-id>
+            </properties>
             <build>
                 <resources>
                     <resource>
@@ -190,6 +194,9 @@
         </profile>
         <profile>
             <id>dev</id>
+            <properties>
+                <profile-id>dev</profile-id>
+            </properties>
             <build>
                 <resources>
                     <resource>
@@ -200,6 +207,9 @@
         </profile>
         <profile>
             <id>preprod</id>
+            <properties>
+                <profile-id>preprod</profile-id>
+            </properties>
             <build>
                 <resources>
                     <resource>
@@ -210,6 +220,9 @@
         </profile>
         <profile>
             <id>prod</id>
+            <properties>
+                <profile-id>prod</profile-id>
+            </properties>
             <build>
                 <resources>
                     <resource>
