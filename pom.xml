@@ -5,7 +5,7 @@
 
     <groupId>ca.qc.banq.sqtd</groupId>
     <artifactId>Z3950</artifactId>
-    <version>0.1.0</version>
+    <version>${global.version}</version>
 
     <packaging>pom</packaging>
 
@@ -15,6 +15,10 @@
         <module>Monitoring-frontend</module>
         <module>Shared</module>
     </modules>
+
+    <properties>
+        <global.version>0.1-SNAPSHOT</global.version>
+    </properties>
 
     <dependencyManagement>
         <dependencies>
