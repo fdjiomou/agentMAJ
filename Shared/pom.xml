@@ -23,7 +23,7 @@
     <parent>
         <groupId>ca.qc.banq.sqtd</groupId>
         <artifactId>Z3950</artifactId>
-        <version>0.1.0</version>
+        <version>0.2.1</version>
     </parent>
 
     <artifactId>Shared</artifactId>

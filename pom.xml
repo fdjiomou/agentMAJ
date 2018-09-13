@@ -5,7 +5,7 @@
 
     <groupId>ca.qc.banq.sqtd</groupId>
     <artifactId>Z3950</artifactId>
-    <version>${global.version}</version>
+    <version>0.2.1</version>
 
     <packaging>pom</packaging>
 
