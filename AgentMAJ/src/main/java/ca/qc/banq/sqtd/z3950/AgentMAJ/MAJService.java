@@ -3,6 +3,7 @@ package ca.qc.banq.sqtd.z3950.AgentMAJ;
 import ca.qc.banq.sqtd.z3950.AgentMAJ.ws.GUappsWSClient;
 import ca.qc.banq.sqtd.z3950.repository.RechercheRepository;
 import ca.qc.banq.sqtd.z3950.model.Recherche;
+import jakarta.xml.ws.WebServiceException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -13,7 +14,6 @@ import org.springframework.web.client.HttpServerErrorException;
 import javax.transaction.Transactional;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
-import javax.xml.ws.WebServiceException;
 import java.time.format.DateTimeFormatter;
 
 
