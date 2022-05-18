@@ -4,6 +4,7 @@ import ca.qc.banq.sqtd.z3950.AgentMAJ.config.AppConfig;
 import ca.qc.banq.sqtd.z3950.model.Recherche;
 import ca.qc.banq.sqtd.z3950.model.Resultat;
 import ca.qc.banq.sqtd.z3950.model.Terme;
+import jakarta.xml.ws.WebServiceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +28,6 @@ import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
-import javax.xml.ws.WebServiceException;
 import java.io.ByteArrayOutputStream;
 
 @Component

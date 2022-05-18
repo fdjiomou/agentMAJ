@@ -1,5 +1,5 @@
-<form [formGroup]="formGroup"
-      (ngSubmit)="onSubmit()">
+<form [formGroup]="formGroup"  (ngSubmit)="submitForm()">
+
   <ul>
     <li>
       <label for="dateDebut">Date de début:</label>
@@ -18,7 +18,6 @@
       <input id="usagerID" formControlName="usagerID">
     </li>
     <li>
-      <label for="submit"></label>
       <button id="submit" mat-raised-button type="submit">Soumettre</button>
     </li>
   </ul>

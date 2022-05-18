@@ -2,7 +2,7 @@ import {Component, Injectable, OnInit, ApplicationRef, ViewChild} from '@angular
 import { RechercheService } from './recherche.service';
 import { FilterState } from "./recherche-form.component";
 import { HttpResponse } from "@angular/common/http";
-import {MatPaginator, MatPaginatorIntl, PageEvent} from "@angular/material";
+import {MatPaginator, MatPaginatorIntl, PageEvent} from '@angular/material/paginator';
 
 
 @Component({
@@ -26,9 +26,10 @@ export class RechercheListComponent implements OnInit {
     }
 
     ngOnInit(): void {
+      this.loadRecherches();
     }
 
-    onFilterChanged(filterState: FilterState){
+     onFilterChanged(filterState: FilterState){
         this.filterState = filterState;
         this.pageIndex = 0;
         this.paginator.pageIndex = 0;
@@ -44,17 +45,15 @@ export class RechercheListComponent implements OnInit {
     }
 
     loadRecherches() {
-        const _this = this;
-        const offset = this.pageIndex * this.pageSize;
-        this.rechercheService.getRecherches(offset,
+      const _this = this;
+      const offset = this.pageIndex * this.pageSize;
+
+      this.rechercheService.getRecherches(offset,
                                             this.pageSize,
-                                            this.filterState.dateDebut,
-                                            this.filterState.dateFin,
-                                            this.filterState.usagerID)
+                                            this.filterState)
             .subscribe(function(response : HttpResponse<any>) {
                 _this.recherchesCount = response.body['total-count'];
                 _this.recherches = response.body['recherches'];
-                console.log('totalCount:' + _this.recherchesCount);
                 _this.generateRowData();
             });
     }
