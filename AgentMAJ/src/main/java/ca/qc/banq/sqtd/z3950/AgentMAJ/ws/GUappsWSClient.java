@@ -53,9 +53,9 @@ public class GUappsWSClient {
         byte[] requestBody = documentToBytes(xmlDocument);
         logger.info("Posting XML: {}", new String(requestBody));
 
-        final String servicePath = "/GUapps/seam/resource/restv1/Z3950/udpateDemandesTraitement";
-        String serviceUrl = String.format("%s%s", appConfig.getSqtdServer(), servicePath);
+        String serviceUrl = String.format("%s%s", appConfig.getSqtdServer(), appConfig.getPathURL());
 
+        logger.info("Guichet-unique endpoint: {}", serviceUrl);
         ResponseEntity<String> response = restTemplate.exchange(serviceUrl,
                                                                 HttpMethod.POST,
                                                                 new HttpEntity(requestBody, headers),

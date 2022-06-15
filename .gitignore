@@ -1,2 +1,8 @@
 target/
+.idea
 Monitoring-frontend/z3950-monitoring-tool/.angular/
+Monitoring-frontend/z3950-monitoring-tool/.eslintrc.js
+Monitoring-frontend/package-lock.json
+package-lock.json
+Monitoring-frontend/z3950-monitoring-tool/tslint-to-eslint-config.log
+Monitoring-frontend/z3950-monitoring-tool/yarn.lock

@@ -20,6 +20,7 @@ public class AppConfig {
     private int httpReadTimeout;
 
     private String sqtdServer;
+    private String pathURL;
 
     @PostConstruct
     public void init()  {
@@ -37,6 +38,7 @@ public class AppConfig {
         }
 
         sqtdServer = env.getProperty("AgentMAJ.sqtdServer");
+        pathURL = env.getProperty("AgentMAJ.pathURL");
 
         logger.info("Starting monitoring with the following configuration:");
         logger.info(String.format("   httpConnectTimeout: %d", httpConnectTimeout));
@@ -60,5 +62,9 @@ public class AppConfig {
 
     public String getSqtdServer() {
         return sqtdServer;
+    }
+
+    public String getPathURL() {
+        return pathURL;
     }
 }
