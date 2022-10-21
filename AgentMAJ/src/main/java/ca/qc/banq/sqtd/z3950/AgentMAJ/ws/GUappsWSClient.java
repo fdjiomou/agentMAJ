@@ -99,6 +99,10 @@ public class GUappsWSClient {
             if (terme.isOuvrageFrancophone() != null) {
                 termeElement.setAttribute("ouvrageFrancophone", terme.isOuvrageFrancophone() ? "1" : "0");
             }
+
+            if (terme.isOuvrageFrancophoneCA() != null) {
+                termeElement.setAttribute("ouvrageFrancophoneCA", terme.isOuvrageFrancophoneCA() ? "1" : "0");
+            }
             rechercheElement.appendChild(termeElement);
 
             // ajout des notices
