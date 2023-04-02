@@ -1,6 +1,19 @@
 <ngx-loading-bar [includeSpinner]="false">
 </ngx-loading-bar>
 <div class="container-fluid">
-    <app-recherche-form (filterChanged)="rechercheList.onFilterChanged($event)"></app-recherche-form>
-    <app-recherche-list></app-recherche-list>
+
+  <mat-tab-group>
+    <mat-tab label="Recherche Biblio">
+      <app-recherche-form (filterChanged)="rechercheList.onFilterChanged($event)"></app-recherche-form>
+      <app-biblo-list></app-biblo-list>
+    </mat-tab>
+
+    <mat-tab label="Recherche authorité">
+      <app-recherche-form (filterChanged)="rechercheAuthList.onFilterChanged($event)"></app-recherche-form>
+      <app-auth-list></app-auth-list>
+    </mat-tab>
+  </mat-tab-group>
+
+
+
 </div>

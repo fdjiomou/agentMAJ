@@ -1,0 +1,16 @@
+tr {
+  line-height: 1.1;
+}
+
+div.mat-paginator-container {
+  min-height: 40px;
+}
+
+td.numeros-sqtd {
+  max-width: 150px;
+  overflow: visible;
+  word-wrap: break-word;
+}
+.rechercheIncomplete{
+  color:red;
+}

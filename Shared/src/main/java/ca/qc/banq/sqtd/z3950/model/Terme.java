@@ -69,12 +69,19 @@ public class Terme {
     }
 
     public String getTypeNumeroNormalise() {
-        switch (attributBib1) {
-            case 7: return "ISBN";
-            case 8: return "ISSN";
-            case 1007: return "Autre";
-        }
-        return null;
+        if (attributBib1 != null) {
+            switch (attributBib1) {
+                case 7:
+                    return "ISBN";
+                case 8:
+                    return "ISSN";
+                case 1007:
+                    return "Autre";
+                default:
+                    return "";
+            }
+        }else
+            return null;
     }
 
     public String getNumeroNormalise() {

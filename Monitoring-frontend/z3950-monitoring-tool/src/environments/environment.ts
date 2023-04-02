@@ -6,7 +6,7 @@ export const environment = {
     production: false,
 
     // when running with 'ng serve' the Spring Boot backend is expected to run on port 8085
-    apiRoot: 'http://avlkoh0e:8085'
+    apiRoot: 'http://localhost:8085'
 };
 
 /*

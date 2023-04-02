@@ -1,12 +1,9 @@
-
-
-
 <div>
-<mat-paginator [length]="recherchesCount"
-               [pageSize]="pageSize"
-               [pageSizeOptions]="pageSizeOptions"
-               (page)="onPageEvent($event)">
-</mat-paginator>
+  <mat-paginator [length]="recherchesCount"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="pageSizeOptions"
+                 (page)="onPageEvent($event)">
+  </mat-paginator>
 </div>
 
 <table id="recherches" class="table table-sm">
@@ -16,16 +13,16 @@
     <th>Utilisateur</th>
     <th>Date</th>
     <th>Heure</th>
-    <th>Statut</th>
-    <th>Type</th>
-    <th>No. Normalisé</th>
-    <th>No. SQTD</th>
+    <th>Répertoire</th>
+    <th>Exp. PQF</th>
+    <th>Exp. Solar</th>
+    <th>Nb. Résultats</th>
   </tr>
   </thead>
 
   <tbody>
 
-  <tr *ngFor="let row of rowData">
+  <tr *ngFor="let row of rowData" [ngClass]="{'rechercheIncomplete' : !row.terme.rechercheStr}">
     <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
       {{row.recherche.rechercheID }}
     </td>
@@ -38,20 +35,19 @@
     <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
       {{row.recherche.timestamp && row.recherche.timestamp.substring(11, 16)}}
     </td>
-    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
-      {{row.recherche.status}}
+    <td>
+      {{row.terme.nomRepertoire || ""}}
     </td>
     <td>
-      {{row.terme.typeNumeroNormalise || ""}}
+      {{row.terme.expressionPqf || ""}}
     </td>
     <td>
-      {{row.terme.numeroNormalise || ""}}
+      {{row.terme.rechercheStr || ""}}
     </td>
-    <td class="numeros-sqtd">
-      {{row.terme ? presentBiblioIds(row.terme) : ""}}
+    <td>
+      {{row.terme.resultats.length}}
     </td>
   </tr>
-
   </tbody>
 
 </table>

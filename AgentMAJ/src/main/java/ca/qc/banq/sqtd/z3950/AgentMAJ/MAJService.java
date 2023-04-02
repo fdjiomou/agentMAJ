@@ -14,6 +14,7 @@ import org.springframework.web.client.HttpServerErrorException;
 import javax.transaction.Transactional;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 
@@ -44,10 +45,19 @@ public class MAJService {
                 logger.error("Erreur lors de l'appel du Web service de GUapps", e);
                 recherche.setStatus(2);
                 rechercheRepository.mergeRecherche(recherche);
+            }catch (NullPointerException e) {  // recherche incomplete erreur
+                logger.error("Recherche incomplete", e);
+                recherche.setStatus(3);
+                rechercheRepository.mergeRecherche(recherche);
             }
             return true;
         } else {
             return false;
         }
+    }
+
+    @Transactional
+    public void nettoyageAnciennesRecherches() {
+        rechercheRepository.deleteRecherchesOlderThan(LocalDateTime.now().minusMonths(4));
     }
 }

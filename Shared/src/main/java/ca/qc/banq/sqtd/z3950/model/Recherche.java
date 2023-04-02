@@ -1,14 +1,16 @@
 package ca.qc.banq.sqtd.z3950.model;
 
 import ca.qc.banq.sqtd.z3950.util.TimestampSerializer;
+import ca.qc.banq.sqtd.z3950.util.TypeRecherche;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import java.sql.Timestamp;
-import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -24,13 +26,19 @@ public class Recherche {
     @OneToMany(mappedBy="recherche")
     private List<Terme> termes;
 
+    @OneToMany(mappedBy="recherche")
+    private List<RechercheAuthInfo> rechercheAuthInfos;
+
     private Timestamp timestamp;
+
+    @Column(name = "status")
     private int status;
 
-    @Column(name = "timestamp_modified")
     private Timestamp timestampModified;
 
-
+    @Column(name = "type")
+    @Enumerated(EnumType.STRING)
+    private TypeRecherche type;
     /*
      * Getters & setters
      */
@@ -84,5 +92,21 @@ public class Recherche {
 
     public void setTimestampModified(Timestamp timestampModified) {
         this.timestampModified = timestampModified;
+    }
+
+    public TypeRecherche getType() {
+        return type;
+    }
+
+    public void setType(TypeRecherche typeRecherche) {
+        this.type = typeRecherche;
+    }
+
+    public List<RechercheAuthInfo> getRechercheAuthInfos() {
+        return rechercheAuthInfos;
+    }
+
+    public void setRechercheAuthInfos(List<RechercheAuthInfo> rechercheAuthInfos) {
+        this.rechercheAuthInfos = rechercheAuthInfos;
     }
 }

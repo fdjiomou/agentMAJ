@@ -12,10 +12,12 @@ export class RechercheService {
 
     getRecherches(offset: number,
                   maxResult: number,
-                  filterState: FilterState) : Observable<HttpResponse<any>> {
+                  filterState: FilterState,
+                  typeRecherche: string): Observable<HttpResponse<any>> {
         const url = environment.apiRoot + '/recherches';
         let params = new HttpParams().set('maxResult', '' + maxResult)
-                                     .set('offset', '' + offset);
+                                     .set('offset', '' + offset)
+                                     .set('typeRecherche', '' + typeRecherche);
         if (filterState) {
           if (filterState.dateDebut) {
             params = params.set('dateDebut', filterState.dateDebut.format('YYYY-MM-DD'));

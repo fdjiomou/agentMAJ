@@ -2,6 +2,7 @@ package ca.qc.banq.sqtd.z3950.monitoring;
 
 import ca.qc.banq.sqtd.z3950.model.Recherche;
 import ca.qc.banq.sqtd.z3950.repository.RechercheRepository;
+import ca.qc.banq.sqtd.z3950.util.TypeRecherche;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,9 +33,10 @@ public class MonitoringResource {
                                         @RequestParam(value="maxResult", required=false) Integer maxResult,
                                         @RequestParam(value="dateDebut", required=false) @DateTimeFormat(pattern="yyyy-MM-dd") LocalDate dateDebut,
                                         @RequestParam(value="dateFin", required=false) @DateTimeFormat(pattern="yyyy-MM-dd") LocalDate dateFin,
-                                        @RequestParam(value="usagerID", required=false) String usagerID) {
-        int count = rechercheRepository.getRecherchesCount(dateDebut, dateFin, usagerID);
-        List<Recherche> recherches = rechercheRepository.getRecherches(offset, maxResult, dateDebut, dateFin, usagerID);
+                                        @RequestParam(value="usagerID", required=false) String usagerID,
+                                        @RequestParam(value="typeRecherche", required=false) String typeRecherche) {
+        int count = rechercheRepository.getRecherchesCount(dateDebut, dateFin, usagerID, TypeRecherche.valueOf(typeRecherche));
+        List<Recherche> recherches = rechercheRepository.getRecherches(offset, maxResult, dateDebut, dateFin, usagerID, TypeRecherche.valueOf(typeRecherche));
 
         // NOTE: Il serait préférable de retourner la header X-Total-Count plutôt mais
         // ceci pose des problèmes de CORS en développement (Access-Control-Expose-Headers)

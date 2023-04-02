@@ -1,6 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
-import {RechercheListComponent} from "./recherche-list.component";
-import {FilterState, RechercheFormComponent} from "./recherche-form.component";
+import {RechercheFormComponent} from './recherche-form.component';
+import {BibloListComponent} from './recherche-list/biblo-list/biblo-list.component';
+import {AuthListComponent} from './recherche-list/auth-list/auth-list.component';
 
 @Component({
     selector: 'app-root',
@@ -8,12 +9,9 @@ import {FilterState, RechercheFormComponent} from "./recherche-form.component";
     styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  @ViewChild(RechercheFormComponent) rechercheForm:RechercheFormComponent;
+  @ViewChild(RechercheFormComponent) rechercheForm: RechercheFormComponent;
+  @ViewChild(AuthListComponent) rechercheAuthList: AuthListComponent;
+  @ViewChild(BibloListComponent) rechercheList: BibloListComponent;
 
-  @ViewChild(RechercheListComponent) rechercheList:RechercheListComponent;
-  private filterState: FilterState;
-
-    ngOnInit() {
-    }
 
 }

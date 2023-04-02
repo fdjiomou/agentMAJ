@@ -50,4 +50,17 @@ public class ScheduledTasks {
 
         logger.debug("scheduledPolling() FIN");
     }
+
+
+    @Scheduled(cron = "${AgentMAJ.nettoyage.schedule}")
+    public void nettoyageAnciennesRecherches() {
+        logger.debug("nettoyageAnciennesRecherches() DEBUT");
+            try {
+                majService.nettoyageAnciennesRecherches();
+            } catch (Exception e) {
+                logger.error("!!!! Exception lors de la schedule de nettoyage des anciennes recherches, ending task.", e);
+            }
+
+        logger.debug("nettoyageAnciennesRecherches() FIN");
+    }
 }
