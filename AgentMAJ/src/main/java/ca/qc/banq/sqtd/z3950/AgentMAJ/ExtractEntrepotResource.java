@@ -26,7 +26,7 @@ public class ExtractEntrepotResource {
     private static final Logger logger = LoggerFactory.getLogger(ExtractEntrepotResource.class);
 
     private static final String BIBLIO_CSV_LEGENDE = "#ID_recherche,ID_utilisateur,Timestamp,ID_terme,Attribut_bib1,Numero_normalise,Numero_SQTD";
-    private static final String AUTH_CSV_LEGENDE = "#ID_recherche,ID_utilisateur,Timestamp,Repertoire ID, Nom repertoire,Expression solar,Nbr resultats";
+    private static final String AUTH_CSV_LEGENDE = "#ID_recherche,ID_utilisateur,Timestamp,Repertoire ID, Nom repertoire,Nbr resultats";
 
     @RequestMapping(value = "/recherches/{date}", method = RequestMethod.GET, produces = "text/plain")
     public String getRecherchesBiblioCSV(@PathVariable(value="date", required=false) @DateTimeFormat(pattern="yyyy-MM-dd") LocalDate date) {
@@ -52,7 +52,7 @@ public class ExtractEntrepotResource {
         return sb.toString();
     }
 
-    @RequestMapping(value = "/recherches_auth/{date}", method = RequestMethod.GET, produces = "text/plain")
+    @RequestMapping(value = "/recherches_aut/{date}", method = RequestMethod.GET, produces = "text/plain")
     public String getRecherchesAuthCSV(@PathVariable(value="date", required=false) @DateTimeFormat(pattern="yyyy-MM-dd") LocalDate date) {
         logger.info("Extraction de l'historique de recherche du {} pour l'entrepôt de données", date);
         List<Recherche> recherches = rechercheRepository.getRecherches(date, TypeRecherche.AUTHORITY);
@@ -83,13 +83,12 @@ public class ExtractEntrepotResource {
     }
 
     private String formatLigneCSV(Recherche recherche, RechercheAuthInfo rechercheAuthInfo,int nbResultats) {
-        return String.format("\"%d\";\"%s\";\"%s\";\"%d\";\"%s\";\"%s\";\"%d\";\n",
+        return String.format("\"%d\";\"%s\";\"%s\";\"%d\";\"%s\";\"%d\";\n",
                 recherche.getRechercheID(),
                 recherche.getUsagerID(),
                 recherche.getTimestamp(),
                 rechercheAuthInfo.getRepertoire(),
                 rechercheAuthInfo.getNomRepertoire(),
-                rechercheAuthInfo.getRechercheStr(),
                 nbResultats);
     }
 }
