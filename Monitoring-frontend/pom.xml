@@ -51,7 +51,7 @@
                         <phase>generate-sources</phase>
                         <configuration>
                             <workingDirectory>${project.basedir}/z3950-monitoring-tool</workingDirectory>
-                            <executable>npm.cmd</executable>
+                            <executable>npm</executable>
                             <arguments>
                                 <argument>install</argument>
                             </arguments>
@@ -65,7 +65,7 @@
                         <phase>generate-sources</phase>
                         <configuration>
                             <workingDirectory>${project.basedir}/z3950-monitoring-tool</workingDirectory>
-                            <executable>ng.cmd</executable>
+                            <executable>ng</executable>
                             <arguments>
                                 <argument>build</argument>
                                 <argument>--configuration=production</argument>

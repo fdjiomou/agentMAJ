@@ -1,0 +1,31 @@
+
+- hosts: SQTD-{{env}}-Koha
+  become: yes
+  tasks:
+
+    - name: Create directory
+      file: path=/opt/z3950 state=directory
+
+    - name: Copie du jar de l'agent de mise à jour
+      copy:
+        src: ../../AgentMAJ/target/agentMAJ-0.2.1-{{env}}.jar
+        dest: /opt/z3950/agentMAJ.jar
+        group: koha
+        owner: koha
+
+    - name: Copie du jar de l'outil de monitoring
+      copy:
+        src: ../../Monitoring-backend/target/monitoring-0.2.1-{{env}}.jar
+        dest: /opt/z3950/monitoring.jar
+        group: koha
+        owner: koha
+
+    - name: Redémarrer les service
+      supervisorctl:
+        name=z3950-agentMAJ
+        state=restarted
+
+    - name: Redémarrer les service
+      supervisorctl:
+         name=z3950-monitoring
+         state=restarted
