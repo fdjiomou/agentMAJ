@@ -2,11 +2,12 @@ package ca.qc.banq.sqtd.z3950.repository;
 
 import ca.qc.banq.sqtd.z3950.model.Recherche;
 import ca.qc.banq.sqtd.z3950.util.TypeRecherche;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-import javax.persistence.TypedQuery;
+
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

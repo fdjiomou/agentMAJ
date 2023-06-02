@@ -3,13 +3,14 @@ package ca.qc.banq.sqtd.z3950.model;
 import ca.qc.banq.sqtd.z3950.util.TimestampSerializer;
 import ca.qc.banq.sqtd.z3950.util.TypeRecherche;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
+
 import java.sql.Timestamp;
 import java.util.List;
 

@@ -13,7 +13,7 @@
 
     <properties>
         <java.version>1.10</java.version>
-        <spring-boot.version>2.6.7</spring-boot.version>
+        <spring-boot.version>3.1.0</spring-boot.version>
     </properties>
 
     <dependencies>
@@ -50,8 +50,9 @@
         </dependency>
 
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.0.33</version>
         </dependency>
 
         <dependency>
@@ -59,7 +60,6 @@
             <artifactId>Shared</artifactId>
             <version>0.2.1</version>
         </dependency>
-
 
         <dependency>
             <groupId>ca.qc.banq.sqtd</groupId>
@@ -69,10 +69,6 @@
             <scope>provided</scope>
         </dependency>
 
-        <dependency>
-            <groupId>javax.xml.bind</groupId>
-            <artifactId>jaxb-api</artifactId>
-        </dependency>
     </dependencies>
 
 
