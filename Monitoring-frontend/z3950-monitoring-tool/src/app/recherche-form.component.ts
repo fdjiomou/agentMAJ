@@ -1,5 +1,5 @@
 import {Component, OnInit, Output, EventEmitter} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {UntypedFormControl, UntypedFormGroup} from '@angular/forms';
 import {Moment} from "moment";
 
 
@@ -14,10 +14,10 @@ export class RechercheFormComponent implements OnInit {
   constructor() {
   }
 
-  formGroup = new FormGroup({
-    dateDebut: new FormControl(),
-    dateFin: new FormControl(),
-    usagerID: new FormControl()
+  formGroup = new UntypedFormGroup({
+    dateDebut: new UntypedFormControl(),
+    dateFin: new UntypedFormControl(),
+    usagerID: new UntypedFormControl()
   });
 
   @Output() filterChanged = new EventEmitter<FilterState>();
