@@ -63,7 +63,7 @@ public class GUappsWSClient {
                                                                 String.class);
 
 
-        int statusCode = response.getStatusCodeValue();
+        int statusCode = response.getStatusCode().value();
         boolean success = (statusCode >= 200 && statusCode <= 299);
 
         if (!success) {
