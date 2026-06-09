@@ -4,7 +4,7 @@ pipeline {
         maven 'maven 3.9.1'
     }
     environment {
-        JAVA_HOME = '/opt/java/java-17'
+        JAVA_HOME = '/opt/java/jdk-26.0.1'
     }
 
     stages {

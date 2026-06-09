@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <properties>
-        <java.version>1.10</java.version>
+        <java.version>26</java.version>
     </properties>
 
     <build>
