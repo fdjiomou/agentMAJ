@@ -2,6 +2,7 @@ package ca.qc.banq.sqtd.z3950.model;
 
 import ca.qc.banq.sqtd.z3950.util.TimestampSerializer;
 import ca.qc.banq.sqtd.z3950.util.TypeRecherche;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,6 +13,7 @@ import jakarta.persistence.OneToMany;
 
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -30,12 +32,12 @@ public class Recherche {
     @OneToMany(mappedBy="recherche")
     private List<RechercheAuthInfo> rechercheAuthInfos;
 
-    private Timestamp timestamp;
+    private LocalDateTime timestamp;
 
     @Column(name = "status")
     private int status;
 
-    private Timestamp timestampModified;
+    private LocalDateTime timestampModified;
 
     @Column(name = "type")
     @Enumerated(EnumType.STRING)
@@ -69,12 +71,12 @@ public class Recherche {
     }
 
 
-    @JsonSerialize(using = TimestampSerializer.class)
-    public Timestamp getTimestamp() {
+    @JsonFormat(pattern = TimestampSerializer.DEFAULT_DATETIME_FORMAT)
+    public LocalDateTime getTimestamp() {
         return timestamp;
     }
 
-    public void setTimestamp(Timestamp timestamp) {
+    public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
 
@@ -86,12 +88,12 @@ public class Recherche {
         this.status = status;
     }
 
-    @JsonSerialize(using = TimestampSerializer.class)
-    public Timestamp getTimestampModified() {
+    @JsonFormat(pattern = TimestampSerializer.DEFAULT_DATETIME_FORMAT)
+    public LocalDateTime getTimestampModified() {
         return timestampModified;
     }
 
-    public void setTimestampModified(Timestamp timestampModified) {
+    public void setTimestampModified(LocalDateTime timestampModified) {
         this.timestampModified = timestampModified;
     }
 

@@ -15,7 +15,8 @@ import java.text.SimpleDateFormat;
  */
 public class TimestampSerializer extends JsonSerializer<Timestamp> {
 
-    public static final SimpleDateFormat datetimeFormat = new SimpleDateFormat("yyyy-MM-dd HH'h'mm");
+    public static final String DEFAULT_DATETIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
+    public static final SimpleDateFormat datetimeFormat = new SimpleDateFormat(DEFAULT_DATETIME_FORMAT);
 
     @Override
     public void serialize(Timestamp timestamp,
