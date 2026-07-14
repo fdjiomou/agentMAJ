@@ -1,25 +1,27 @@
-import {Component, Injectable, Input, OnInit, ViewChild} from '@angular/core';
+import {Component, Injectable, Input, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {RechercheService} from '../recherche.service';
 import {FilterState} from '../recherche-form.component';
 import {MatPaginator, MatPaginatorIntl, PageEvent} from '@angular/material/paginator';
-import {HttpResponse} from '@angular/common/http';
+import { HttpResponse } from '@angular/common/http';
 import {TypeRecherche} from '../models/TypeRecherche';
 
 @Component({
-  selector: 'app-recherche-list',
-  templateUrl: './recherche-list.component.html',
-  styleUrls: ['./recherche-list.component.css']
+    selector: 'app-recherche-list',
+    templateUrl: './recherche-list.component.html',
+    styleUrls: ['./recherche-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RechercheListComponent implements OnInit {
-  recherches = [];
-  recherchesCount = [];
-  rowData = [];
-  filterState: FilterState;
+  recherches: any[] = [];
+  recherchesCount: any = 0;
+  rowData: any[] = [];
+  filterState!: FilterState;
   pageSize = 50;
   pageIndex = 0;
   pageSizeOptions: number[] = [50, 100, 200, 500];
 
-  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
   constructor(private rechercheService: RechercheService, private typeRecherche: TypeRecherche) {
     this.typeRecherche = typeRecherche;
   }

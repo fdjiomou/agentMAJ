@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {RechercheListComponent} from '../recherche-list.component';
 import {RechercheService} from '../../recherche.service';
 import {FilterState} from '../../recherche-form.component';
@@ -6,9 +6,11 @@ import {TypeRecherche} from '../../models/TypeRecherche';
 
 
 @Component({
-  selector: 'app-biblo-list',
-  templateUrl: './biblo-list.component.html',
-  styleUrls: ['./biblo-list.component.css']
+    selector: 'app-biblo-list',
+    templateUrl: './biblo-list.component.html',
+    styleUrls: ['./biblo-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BibloListComponent extends RechercheListComponent implements OnInit {
 
@@ -21,7 +23,7 @@ export class BibloListComponent extends RechercheListComponent implements OnInit
   }
 
   generateRowData() {
-    const rows = [];
+    const rows: any[] = [];
     for (const recherche of this.recherches) {
       let termes = recherche.termes;
       if (termes.length === 0) {
@@ -51,12 +53,12 @@ export class BibloListComponent extends RechercheListComponent implements OnInit
     this.rowData = rows;
   }
 
-  presentBiblioIds(terme) {
+  presentBiblioIds(terme: any) {
     if (!terme.resultats) {
       return '';
     } else {
       const biblioIDs = terme.resultats.map(
-        resultat => resultat.biblioID
+        (resultat: any) => resultat.biblioID
       );
       return biblioIDs.join(', ');
     }

@@ -4,7 +4,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 
 import {AppComponent} from './app.component';
 import {RechercheService} from './recherche.service';
-import {HttpClientModule} from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import {RechercheFormComponent} from './recherche-form.component';
 import {MatMomentDateModule} from '@angular/material-moment-adapter';
 import {NoopAnimationsModule} from '@angular/platform-browser/animations';
@@ -16,29 +16,22 @@ import {MatPaginationIntlService, RechercheListComponent } from './recherche-lis
 import { BibloListComponent } from './recherche-list/biblo-list/biblo-list.component';
 import { AuthListComponent } from './recherche-list/auth-list/auth-list.component';
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    RechercheFormComponent,
-    RechercheListComponent,
-    BibloListComponent,
-    AuthListComponent,
-  ],
-    imports: [
-        BrowserModule,
-        HttpClientModule,
+@NgModule({ declarations: [
+        AppComponent,
+        RechercheFormComponent,
+        RechercheListComponent,
+        BibloListComponent,
+        AuthListComponent,
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
         ReactiveFormsModule,
         MatDatepickerModule,
         MatMomentDateModule,
         MatPaginatorModule,
         NoopAnimationsModule,
         LoadingBarHttpClientModule,
-        MatTabsModule
-    ],
-  providers: [RechercheService,
-    {provide: LOCALE_ID, useValue: 'fr-CA'},
-    {provide: MatPaginatorIntl, useClass: MatPaginationIntlService}],
-  bootstrap: [AppComponent]
-})
+        MatTabsModule], providers: [RechercheService,
+        { provide: LOCALE_ID, useValue: 'fr-CA' },
+        { provide: MatPaginatorIntl, useClass: MatPaginationIntlService }, provideHttpClient(withXhr(), withInterceptorsFromDi())] })
 export class AppModule {
 }

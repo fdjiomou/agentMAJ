@@ -1,53 +1,65 @@
 <div>
   <mat-paginator [length]="recherchesCount"
-                 [pageSize]="pageSize"
-                 [pageSizeOptions]="pageSizeOptions"
-                 (page)="onPageEvent($event)">
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOptions"
+    (page)="onPageEvent($event)">
   </mat-paginator>
 </div>
 
 <table id="recherches" class="table table-sm">
   <thead>
-  <tr>
-    <th>ID<br>Recherche</th>
-    <th>Utilisateur</th>
-    <th>Date</th>
-    <th>Heure</th>
-    <th>Statut</th>
-    <th>Type</th>
-    <th>No. Normalisé</th>
-    <th>No. SQTD</th>
-  </tr>
+    <tr>
+      <th>ID<br>Recherche</th>
+      <th>Utilisateur</th>
+      <th>Date</th>
+      <th>Heure</th>
+      <th>Statut</th>
+      <th>Type</th>
+      <th>No. Normalisé</th>
+      <th>No. SQTD</th>
+    </tr>
   </thead>
 
   <tbody>
 
-  <tr *ngFor="let row of rowData" [ngClass]="{'rechercheIncomplete' :(row.recherche.status===3)}">
-    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
-      {{row.recherche.rechercheID }}
-    </td>
-    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
-      {{row.recherche.usagerID }}
-    </td>
-    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
-      {{row.recherche.timestamp && row.recherche.timestamp.substring(0, 10)}}
-    </td>
-    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
-      {{row.recherche.timestamp && row.recherche.timestamp.substring(11, 16)}}
-    </td>
-    <td *ngIf="row.isFirstRow" [attr.rowspan]="row.rowspan">
-      {{row.recherche.status}}
-    </td>
-    <td>
-      {{row.terme.typeNumeroNormalise || ""}}
-    </td>
-    <td>
-      {{row.terme.numeroNormalise || ""}}
-    </td>
-    <td class="numeros-sqtd">
-      {{row.terme ? presentBiblioIds(row.terme) : ""}}
-    </td>
-  </tr>
+    @for (row of rowData; track row) {
+      <tr [ngClass]="{'rechercheIncomplete' :(row.recherche.status===3)}">
+        @if (row.isFirstRow) {
+          <td [attr.rowspan]="row.rowspan">
+            {{row.recherche.rechercheID }}
+          </td>
+        }
+        @if (row.isFirstRow) {
+          <td [attr.rowspan]="row.rowspan">
+            {{row.recherche.usagerID }}
+          </td>
+        }
+        @if (row.isFirstRow) {
+          <td [attr.rowspan]="row.rowspan">
+            {{row.recherche.timestamp && row.recherche.timestamp.substring(0, 10)}}
+          </td>
+        }
+        @if (row.isFirstRow) {
+          <td [attr.rowspan]="row.rowspan">
+            {{row.recherche.timestamp && row.recherche.timestamp.substring(11, 16)}}
+          </td>
+        }
+        @if (row.isFirstRow) {
+          <td [attr.rowspan]="row.rowspan">
+            {{row.recherche.status}}
+          </td>
+        }
+        <td>
+          {{row.terme.typeNumeroNormalise || ""}}
+        </td>
+        <td>
+          {{row.terme.numeroNormalise || ""}}
+        </td>
+        <td class="numeros-sqtd">
+          {{row.terme ? presentBiblioIds(row.terme) : ""}}
+        </td>
+      </tr>
+    }
 
   </tbody>
 

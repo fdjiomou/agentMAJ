@@ -1,12 +1,14 @@
-import {Component, OnInit, Output, EventEmitter} from '@angular/core';
+import {Component, OnInit, Output, EventEmitter, ChangeDetectionStrategy} from '@angular/core';
 import {UntypedFormControl, UntypedFormGroup} from '@angular/forms';
 import {Moment} from "moment";
 
 
 @Component({
-  selector: 'app-recherche-form',
-  templateUrl: './recherche-form.component.html',
-  styleUrls: ['./recherche-form.component.css']
+    selector: 'app-recherche-form',
+    templateUrl: './recherche-form.component.html',
+    styleUrls: ['./recherche-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class RechercheFormComponent implements OnInit {

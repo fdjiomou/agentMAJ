@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {RechercheService} from '../../recherche.service';
 import {RechercheListComponent} from '../recherche-list.component';
 import {TypeRecherche} from '../../models/TypeRecherche';
 
 @Component({
-  selector: 'app-auth-list',
-  templateUrl: './auth-list.component.html',
-  styleUrls: ['./auth-list.component.css']
+    selector: 'app-auth-list',
+    templateUrl: './auth-list.component.html',
+    styleUrls: ['./auth-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AuthListComponent  extends RechercheListComponent implements OnInit {
 
@@ -18,7 +20,7 @@ export class AuthListComponent  extends RechercheListComponent implements OnInit
   }
 
   generateRowData() {
-    const rows = [];
+    const rows: any[] = [];
     for (const recherche of this.recherches) {
       let rechercheAuthInfos = recherche.rechercheAuthInfos;
       if (rechercheAuthInfos.length === 0) {
